@@ -1,5 +1,4 @@
-// Synchronizes an asynchronous pushbutton, debounces it, and emits
-// a one-clock pulse on each debounced rising edge.
+
 module button_debounce #(
     parameter [19:0] COUNT_MAX = 20'd999999
 ) (
@@ -15,25 +14,25 @@ module button_debounce #(
 
     always @(posedge clk) begin
         if (reset) begin
-            sync_ff1 <= 1'b0;
-            sync_ff2 <= 1'b0;
-            stable_button <= 1'b0;
-            debounce_count <= 20'd0;
-            button_pulse <= 1'b0;
+            sync_ff1<=1'b0;
+            sync_ff2<=1'b0;
+            stable_button<=1'b0;
+            debounce_count<= 20'd0;
+            button_pulse<=1'b0;
         end else begin
-            sync_ff1 <= button_in;
-            sync_ff2 <= sync_ff1;
-            button_pulse <= 1'b0;
+            sync_ff1<=button_in;
+            sync_ff2<=sync_ff1;
+            button_pulse<=1'b0;
 
-            if (sync_ff2 == stable_button) begin
-                debounce_count <= 20'd0;
-            end else if (debounce_count >= COUNT_MAX) begin
-                stable_button <= sync_ff2;
-                debounce_count <= 20'd0;
+            if (sync_ff2==stable_button) begin
+                debounce_count<= 20'd0;
+            end else if (debounce_count>=COUNT_MAX) begin
+                stable_button<=sync_ff2;
+                debounce_count<=20'd0;
                 if (sync_ff2)
-                    button_pulse <= 1'b1;
+                    button_pulse<=1'b1;
             end else begin
-                debounce_count <= debounce_count + 1'b1;
+                debounce_count<=debounce_count+1'b1;
             end
         end
     end
